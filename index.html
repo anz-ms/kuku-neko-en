@@ -1169,6 +1169,96 @@ body[data-stage] .bottom-nav button {color:var(--teal-dark);font-weight:800}
   .reward-grid:has(> :nth-child(4)) { width:min(940px,100%); flex-wrap:nowrap; }
   .reward-grid:has(> :nth-child(4)) > .word-card { flex:1 1 0; min-width:0; }
 }
+/* Word problems fit: keep story, equation, keypad and Answer on one screen.
+   Scoped with :has(.hard-question) so other screens are untouched. */
+@media (max-width:600px) {
+  .shell:has(.hard-question) { height:calc(100svh - 20px); min-height:0; padding:8px 10px 10px; gap:6px; }
+  .shell:has(.hard-question) .topbar { min-height:0; padding-bottom:4px; }
+  .shell:has(.hard-question) .brand-title { font-size:19px; }
+  .shell:has(.hard-question) .brand-subtitle { display:none; }
+  .shell:has(.hard-question) .icon-button { min-width:38px; min-height:36px; padding:5px 8px; }
+  .shell:has(.hard-question) > main.screen { gap:6px; min-height:0; }
+  .shell:has(.hard-question) .play-topbar { flex-wrap:nowrap; gap:10px; }
+  .shell:has(.hard-question) .play-topbar .eyebrow { display:none; }
+  .shell:has(.hard-question) .play-topbar h1 { font-size:19px; line-height:1.25; }
+  .shell:has(.hard-question) .play-topbar .btn { min-height:36px; padding:5px 16px; }
+  .shell:has(.hard-question) .play-stats { flex-wrap:nowrap; gap:8px; align-items:center; }
+  .shell:has(.hard-question) .play-stats .pill { padding:1px 9px; font-size:12px; line-height:1.6; white-space:nowrap; }
+  .shell:has(.hard-question) .play-stats > #reward-goal { flex-basis:auto; font-size:12.5px; line-height:1.35; }
+  .shell:has(.hard-question) #reward-goal b { font-size:15px; }
+  .hard-question { flex:1; min-height:0; padding:12px; justify-content:flex-start; }
+  .hard-question .story-row { margin-bottom:8px; gap:9px; }
+  .hard-question .story-row .story { font-size:17px; line-height:1.55; }
+  .hard-question .story-illustration { width:46px; height:46px; border-radius:14px; margin-top:2px; }
+  .hard-question .story-illustration svg { width:41px; height:41px; }
+  .hard-question .word-controls.story-form { gap:8px; }
+  .hard-question .story-label { font-size:15px; margin-bottom:3px; }
+  .hard-question .story-equation { --story-field-height:46px; }
+  .hard-question .story-equation .answer-field > .story-operand-label { font-size:11px; }
+  .hard-question .story-answer-line { min-height:30px; }
+  .hard-question #story-answer { font-size:23px; }
+  .hard-question .story-unit { min-height:40px; font-size:16px; white-space:normal; overflow-wrap:anywhere; line-height:1.2; }
+  .hard-question .story-unit-message { margin-top:2px; font-size:13px; }
+  .hard-question .story-form .number-pad { width:min(272px,100%); gap:6px; }
+  .hard-question .number-key { min-height:43px; font-size:23px; }
+  .hard-question .erase-key { font-size:15px; }
+  .hard-question .story-submit { min-height:42px; padding:7px 20px; }
+  .hard-question .feedback { margin-top:8px; padding:9px 12px; font-size:15px; line-height:1.6; }
+  .hard-question .answer-compare .compare-row { display:flex; flex-wrap:wrap; justify-content:center; gap:1px 10px; font-size:13.5px; }
+  .hard-question .answer-compare .compare-row strong { font-size:19px; }
+  .hard-question .answer-compare .compare-row strong + span { font-size:14px; }
+}
+@media (min-width:601px) and (max-height:540px) {
+  .shell:has(.hard-question) { height:calc(100svh - 20px); min-height:0; padding:6px 14px 8px; gap:4px; }
+  .shell:has(.hard-question) .topbar { min-height:0; padding-bottom:3px; }
+  .shell:has(.hard-question) .brand-title { font-size:19px; }
+  .shell:has(.hard-question) .brand-subtitle { display:inline; margin-left:8px; }
+  .shell:has(.hard-question) .icon-button { min-height:34px; padding:4px 10px; font-size:12px; }
+  .shell:has(.hard-question) > main.screen { gap:4px; min-height:0; }
+  .shell:has(.hard-question) .play-topbar { gap:10px; }
+  .shell:has(.hard-question) .play-topbar .eyebrow { display:none; }
+  .shell:has(.hard-question) .play-topbar h1 { font-size:18px; line-height:1.25; }
+  .shell:has(.hard-question) .play-topbar .btn { min-height:32px; padding:3px 15px; font-size:14px; }
+  .shell:has(.hard-question) .play-stats { gap:9px; align-items:center; }
+  .shell:has(.hard-question) .play-stats .pill { padding:0 10px; font-size:12.5px; line-height:1.7; white-space:nowrap; }
+  .shell:has(.hard-question) .play-stats > #reward-goal { font-size:13px; }
+  .shell:has(.hard-question) #reward-goal b { font-size:16px; }
+  .hard-question { flex:1; min-height:0; padding:10px 16px; justify-content:center; }
+  .hard-question #question-content { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); align-items:center; gap:18px; }
+  .hard-question .story-row { margin:0; gap:11px; align-items:flex-start; }
+  .hard-question .story-row .story { font-size:17.5px; line-height:1.6; }
+  .hard-question .story-illustration { width:52px; height:52px; border-radius:15px; }
+  .hard-question .story-illustration svg { width:46px; height:46px; }
+  .hard-question .word-controls.story-form { grid-template-columns:minmax(0,1fr) 152px; gap:5px 14px; margin:0; max-width:none; width:100%; }
+  .hard-question .story-label { font-size:14px; margin-bottom:1px; }
+  .hard-question .story-equation { --story-field-height:38px; gap:7px; font-size:20px; }
+  .hard-question .story-equation .answer-field > .story-operand-label { font-size:11px; }
+  .hard-question .story-form .answer-input { font-size:24px; }
+  .hard-question .story-answer-line { min-height:27px; }
+  .hard-question #story-answer { font-size:22px; }
+  .hard-question .story-units { gap:6px; }
+  .hard-question .story-unit { min-height:34px; font-size:12.5px; padding:2px 1px; white-space:normal; overflow-wrap:anywhere; line-height:1.15; }
+  .hard-question .unit-check { margin-right:1px; font-size:11px; }
+  .hard-question .story-unit-message { margin-top:1px; font-size:12.5px; }
+  .hard-question .story-form .number-pad { gap:6px; width:100%; }
+  .hard-question .number-key { min-height:37px; font-size:20px; }
+  .hard-question .erase-key { font-size:14px; }
+  .hard-question .story-submit { min-height:35px; padding:4px 18px; }
+  .hard-question .feedback { margin-top:6px; padding:7px 14px; font-size:15px; line-height:1.55; }
+  .hard-question:has(.feedback:not(:empty)) { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); align-items:center; gap:14px; overflow:visible; }
+  .hard-question:has(.feedback:not(:empty)) #question-content { grid-template-columns:minmax(0,1fr); }
+  .hard-question:has(.feedback:not(:empty)) .story-row { width:auto; margin:0; }
+  .hard-question:has(.feedback:not(:empty)) .story-row .story { font-size:16.5px; line-height:1.55; }
+  .hard-question:has(.feedback:not(:empty)) .feedback { margin:0; width:auto; }
+  .hard-question .answer-compare .compare-row { font-size:13.5px; padding-block:2px; }
+  .hard-question .answer-compare .compare-row strong { font-size:19px; }
+  .hard-question .answer-compare .compare-row strong + span { font-size:14px; }
+  .hard-question:has(.feedback:not(:empty)) .story-illustration { display:none; }
+  .hard-question:has(.feedback:not(:empty)) .feedback { padding:6px 12px; }
+  .hard-question .feedback-verdict { font-size:20px; margin-bottom:2px; }
+  .hard-question .feedback-hint { font-size:14.5px; margin:3px 0 2px; }
+  .hard-question .feedback .next-button { min-height:36px; margin-top:4px; padding:5px 18px; }
+}
 </style>
   
   
